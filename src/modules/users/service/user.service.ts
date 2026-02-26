@@ -76,7 +76,7 @@ export class UserService {
 
         const newAccessToken = this.fastify.jwt.sign(
             { sub: user.id, role: user.role },
-            { expiresIn: '1m' }
+            { expiresIn: '15m' }
         );
 
         const newRefreshToken = this.fastify.jwt.sign(
@@ -101,8 +101,8 @@ export class UserService {
         return user;
     }
 
-    async getAll() {
-        const users = await this.userRepository.getAll();
+    async listAll() {
+        const users = await this.userRepository.findAll();
         return users
     }
 };

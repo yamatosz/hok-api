@@ -7,7 +7,7 @@ export async function userRoutes(fastify: FastifyInstance) {
     const userService = new UserService(fastify);
 
     fastify.get('/users', async (req: FastifyRequest, reply: FastifyReply) => {
-        const users = await userService.getAll();
+        const users = await userService.listAll();
         return reply.status(200).send(users);
     })
 

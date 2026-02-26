@@ -53,12 +53,13 @@ export class UserRepository {
         })
     }
 
-    async getAll() {
+    async findAll() {
         return prisma.user.findMany({
             select: {
                 id: true,
                 username: true
-            }
+            },
+            orderBy: { role: 'desc' }
         });
     }
 }

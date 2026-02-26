@@ -5,12 +5,14 @@ import { env } from './shared/config/env';
 import { userRoutes } from './modules/users/controller/user.controller';
 import { ZodError } from 'zod';
 import { AppError } from './shared/errors/AppError';
+import { heroRoutes } from './modules/heroes/controller/hero.controller';
 
 const app = Fastify({ logger: env.NODE_ENV === 'development' });
 
 app.register(fastifyJwt, { secret: env.JWT_SECRET })
 
 app.register(userRoutes, { prefix: '/v1' });
+app.register(heroRoutes, { prefix: '/v1' })
 
 app.get('/health', async () => ({ status: 'ok', timestamp: new Date().toISOString() }));
 
@@ -35,7 +37,7 @@ const start = async () => {
     try {
         await app.listen({ port: env.PORT, host: 'localhost' });
         console.log(`API rodando em http://localhost:${env.PORT}`);
-        console.log(`Health check: https://localhost:${env.PORT}/health`);
+        console.log(`Health check: http://localhost:${env.PORT}/health`);
     } catch (err) {
         app.log.error(err);
         process.exit(1);
