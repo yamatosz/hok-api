@@ -26,8 +26,9 @@ export class HeroService {
     };
 
     async update(id: string, data: updateHeroInput) {
-        await this.getById(id);
-        return this.repository.update(id, data);
+        const hero = await this.getById(id);
+        if (!hero) throw new NotFoundError('Herói');
+        return this.repository.update(hero.id, data);
     };
 
     async delete(id: string) {
