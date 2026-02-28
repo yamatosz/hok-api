@@ -22,16 +22,81 @@ model User {
 }
 
 model Hero {
-  id          String   @id @default(uuid())
-  externalId  String   @unique
-  name        String
-  roles       String[]
-  description String?
-  imageUrl    String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id           String   @id @default(uuid())
+  externalId   String   @unique
+  name         String
+  roles        String[]
+  description  String?
+  imageUrl     String?
+  longImageUrl String?
+
+  // positions HeroPosition[]
+
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  heroPositions HeroPosition[]
+  heroBuilds    HeroBuild[]
 
   @@map("heroes")
+}
+
+model HeroPosition {
+  id       String   @id @default(uuid())
+  heroId   String
+  hero     Hero     @relation(fields: [heroId], references: [id])
+  position Int
+  aliases  String[]
+  pickRate Float
+  winRate  Float
+
+  @@unique([heroId, position])
+  @@map("hero_positions")
+}
+
+model HeroBuild {
+  id              String          @id @default(uuid())
+  heroId          String
+  hero            Hero            @relation(fields: [heroId], references: [id])
+  frequency       Float
+  summonerSkillId Int?
+  summonerSkill   SummonerSkill?  @relation(fields: [summonerSkillId], references: [externalId])
+  items           HeroBuildItem[]
+  createdAt       DateTime        @default(now())
+
+  @@map("hero_builds")
+}
+
+model HeroBuildItem {
+  id          String    @id @default(uuid())
+  buildId     String
+  build       HeroBuild @relation(fields: [buildId], references: [id])
+  equipmentId Int
+  equipment   Equipment @relation(fields: [equipmentId], references: [externalId])
+  slot        Int
+
+  @@map("hero_build_items")
+}
+
+model Equipment {
+  id         String          @id @default(uuid())
+  externalId Int             @unique
+  nameZh     String
+  namePt     String?
+  iconUrl    String
+  builds     HeroBuildItem[]
+
+  @@map("equipments")
+}
+
+model SummonerSkill {
+  id         String      @id @default(uuid())
+  externalId Int         @unique
+  nameZh     String
+  namePt     String?
+  iconUrl    String
+  builds     HeroBuild[]
+
+  @@map("summoner_skills")
 }
 
 enum Role {

@@ -6,8 +6,15 @@ import { userRoutes } from './modules/users/controller/user.controller';
 import { ZodError } from 'zod';
 import { AppError } from './shared/errors/AppError';
 import { heroRoutes } from './modules/heroes/controller/hero.controller';
+import fastifyCors from '@fastify/cors';
 
 const app = Fastify({ logger: env.NODE_ENV === 'development' });
+
+app.register(fastifyCors, {
+    origin: '*',
+    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+})
 
 app.register(fastifyJwt, { secret: env.JWT_SECRET })
 
